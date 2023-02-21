@@ -1,0 +1,23 @@
+{
+  "name": "hopper-server",
+  "version": "1.0.0",
+  "description": "back-end for Hopper application",
+  "main": "app.js",
+  "scripts": {
+    "test": "test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Medtel/hopper-server.git"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "private": "true",
+  "bugs": {
+    "url": "https://github.com/Medtel/hopper-server/issues"
+  },
+  "homepage": "https://github.com/Medtel/hopper-server#readme",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
