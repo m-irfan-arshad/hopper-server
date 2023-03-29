@@ -1,4 +1,4 @@
-import { prisma } from './clientInstantiation';
+import { db } from './dbInstantiation';
 import Chance from 'chance';
 
 const chance = new Chance();
@@ -10,7 +10,7 @@ const providerOptions = [{firstName: 'Sauce', lastName: 'Gardner'}, {firstName: 
 
 async function createCases() {
     for (let i = 0; i < 50; i++) {
-        await prisma.cases.create({
+        await db.cases.create({
             data: {
                 patient: {
                     create: {
@@ -35,7 +35,7 @@ async function createCases() {
 
 async function createStateOptions() {
     for (let i = 0; i < 10; i++) {
-        await prisma.state.create({ 
+        await db.state.create({ 
             data: {
                 stateName: chance.state()
             }
@@ -44,62 +44,62 @@ async function createStateOptions() {
 }
 
 async function createInsuranceOptions() {
-    await prisma.insurance.createMany({ 
+    await db.insurance.createMany({ 
         data: [{insuranceName: "Aetna"}, {insuranceName: "United Health"}]
     })
 }
 
 async function createSexOptions() {
-    await prisma.sex.createMany({ 
+    await db.sex.createMany({ 
         data: [{sexName: "M"}, {sexName: "F"}, {sexName: "O"}]
     })
 }
 
 async function createAdmissionTypeOptions() {
-    await prisma.admissionType.createMany({ 
+    await db.admissionType.createMany({ 
         data: [{admissionTypeName: "admissionType1"}, {admissionTypeName: "admissionType2"}, {admissionTypeName: "admissionType3"}]
     })
 }
 
 async function createProcedureOptions() {
-    await prisma.procedure.createMany({ 
+    await db.procedure.createMany({ 
         data: [{procedureName: "Spine Removal"}, {procedureName: "Brain Swap"}, {procedureName: "Back Massage"}]
     })
 }
 
 async function createApproachOptions() {
-    await prisma.approach.createMany({ 
+    await db.approach.createMany({ 
         data: [{approachName: "Approach 1"}, {approachName: "Approach 2"}, {approachName: "Approach 3"}]
     })
 }
 
 async function createLateralityOptions() {
-    await prisma.laterality.createMany({ 
+    await db.laterality.createMany({ 
         data: [{lateralityName: "Laterality 1"}, {lateralityName: "Laterality 2"}, {lateralityName: "Laterality 3"}]
     })
 }
 
 async function createAnesthesiaOptions() {
-    await prisma.anesthesia.createMany({ 
+    await db.anesthesia.createMany({ 
         data: [{anesthesiaName: "General"}, {anesthesiaName: "General and Regional"}, {anesthesiaName: "Local / Minimal Anesthesia"}, {anesthesiaName: "Regional Block"}, {anesthesiaName: "Spinal"}]
     })
 }
 
 async function createIcdCodeOptions() {
-    await prisma.icdCode.createMany({ 
+    await db.icdCode.createMany({ 
         data: [{icdCodeName: "1111ICD"}, {icdCodeName: "2222ICD"}, {icdCodeName: "3333ICD"}]
     })
 }
 
 async function createCptCodeOptions() {
-    await prisma.cptCode.createMany({ 
+    await db.cptCode.createMany({ 
         data: [{cptCodeName: "1111CPT"}, {cptCodeName: "2222CPT"}, {cptCodeName: "3333CPT"}]
     })
 }
 
 async function createLocations() {
     for (let i = 0; i < 4; i++) {
-        await prisma.location.create({   //create location
+        await db.location.create({   //create location
             data: {
                 locationName: locationOptions[i],
                 fhirResourceId: chance.string({ length: 10 }),
@@ -151,10 +151,10 @@ async function main() {
 
 main()
   .then(async () => {
-    await prisma.$disconnect()
+    await db.$disconnect()
   })
   .catch(async (e) => {
     console.error(e)
-    await prisma.$disconnect()
+    await db.$disconnect()
     process.exit(1)
   })
