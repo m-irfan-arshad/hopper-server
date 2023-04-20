@@ -28,3 +28,12 @@ caseRouter.get('/:id', async (request: Request, response: Response) => {
     response.status(500).json({ message: err.message });
   }
 })
+
+caseRouter.post('/createCase', async (request: Request, response: Response) => {
+  try {
+    const newCase = await CaseService.createCase(request);
+    response.status(200).json(newCase)
+  } catch (err: any) {
+    response.status(500).json({ message: err.message });
+  }
+})

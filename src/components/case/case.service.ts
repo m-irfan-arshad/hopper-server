@@ -1,7 +1,12 @@
 import { db } from "../../../prisma/dbInstantiation";
 import { Prisma } from '@prisma/client'
 import { Request } from 'express';
-import { formatDashboardQueryParams, FullCase, extractDashboardQueryParams } from "./case.helpers";
+import {
+    formatDashboardQueryParams,
+    formatCreateCaseParams,
+    extractDashboardQueryParams,
+    includeReferencesObject
+} from "./case.helpers";
 
 export const paginationCount = 50;
 
@@ -46,4 +51,16 @@ export const getSingleCase = async (id: number) => {
             comment: {orderBy: {createTime: 'desc'}}
         }
     })
+}
+
+export const createCase = async (req: Request) => {
+    return db.cases.create({
+        data: formatCreateCaseParams(req.body),
+        include: includeReferencesObject
+      }
+    )
+}
+
+export const updateCase = async (req: Request) => {
+    // update case
 }

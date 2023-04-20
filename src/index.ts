@@ -6,9 +6,11 @@ dotenv.config();
 const app: Express = express();
 const port = process.env.PORT;
 
+app.use(express.json());
+
 app.use("/api/case", caseRouter)
 
-app.get('/', (res: Response) => {
+app.get('/', (req: Request, res: Response) => {
   res.send('hello hopper!')
 });
 

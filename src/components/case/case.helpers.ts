@@ -36,6 +36,26 @@ export function extractDashboardQueryParams(req: Request) {
       }; 
 };
 
+export function formatCreateCaseParams(data: FullCase) {
+    return Prisma.validator<Prisma.casesCreateInput>()({
+      patient: {
+        create: data.patient,
+      },
+      scheduling: {
+        create: {
+          procedureDate: data.scheduling.procedureDate,
+          locationId: data.scheduling.location?.locationId,
+          procedureUnitId: data.scheduling.procedureUnit?.procedureUnitId,
+          serviceLineId: data.scheduling.serviceLine?.serviceLineId,
+          providerId: data.scheduling.provider?.providerId,
+        },
+      },
+      procedureTab: {
+        create: {}
+      }
+    })
+  }
+
 export function formatDashboardQueryParams(params: DashboardQueryParams): Prisma.casesWhereInput   {
     const { searchValue, dateRangeStart, dateRangeEnd, priorAuthorization, vendorConfirmation } = params;
     
@@ -102,24 +122,30 @@ export function formatDashboardQueryParams(params: DashboardQueryParams): Prisma
   }
 
 export function casesFormatter (cases: FullCase | null): FullCase | null {
-if (cases) {
-    const scheduling = cases.scheduling;
-    const formattedProvider = (scheduling?.provider) ?  {
-        ...scheduling.provider, 
-        providerName: (scheduling.provider) ? `${scheduling.provider.firstName} ${scheduling.provider.lastName}` : ''
-    } : null;
-    
-    let newCase = {
-        ...cases,
-        caseId: cases.caseId,
-        fhirResourceId: cases.fhirResourceId,
-        scheduling: {
-            ...scheduling,
-            provider: formattedProvider,
+    if (cases) {
+        const scheduling = cases.scheduling;
+        const formattedProvider = (scheduling?.provider) ?  {
+            ...scheduling.provider, 
+            providerName: (scheduling.provider) ? `${scheduling.provider.firstName} ${scheduling.provider.lastName}` : ''
+        } : null;
+        
+        let newCase = {
+            ...cases,
+            caseId: cases.caseId,
+            fhirResourceId: cases.fhirResourceId,
+            scheduling: {
+                ...scheduling,
+                provider: formattedProvider,
+            }
         }
+            return newCase
+    } else {
+        return null;
     }
-    return newCase
-} else {
-    return null;
 }
+
+export const includeReferencesObject = { 
+    patient: true, 
+    scheduling: { include: {provider: true, location: true, procedureUnit: true, serviceLine: true, admissionType: true} }, 
+    financial: true
 }
